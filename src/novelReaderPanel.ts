@@ -62,6 +62,9 @@ export class NovelReaderPanel {
                     case 'ready':
                         await this.loadFile(fileUri);
                         break;
+                    case 'closePanel':
+                        this._panel.dispose();
+                        break;
                 }
             },
             undefined,

@@ -13,6 +13,11 @@
         setupEventListeners();
         vscode.postMessage({ type: 'ready' });
 
+        // 添加双击关闭功能
+        document.addEventListener('dblclick', () => {
+            vscode.postMessage({ type: 'closePanel' });
+        });
+
         // 从配置中恢复设置
         loadSettings();
 
