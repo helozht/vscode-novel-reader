@@ -1,6 +1,6 @@
 {
   "name": "novel-reader",
-  "displayName": "小说阅读器",
+  "displayName": "Novel Reader",
   "description": "在 VSCode 中舒适地阅读小说文件",
   "version": "0.0.1",
   "engines": {
@@ -15,57 +15,19 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
-    "commands": [
-      {
-        "command": "novel-reader.openReader",
-        "title": "打开小说阅读器",
-        "icon": "$(book)"
-      },
-      {
-        "command": "novel-reader.refresh",
-        "title": "刷新",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "novel-reader.openFile",
-        "title": "打开小说",
-        "icon": "$(file-text)"
-      }
-    ],
+    "commands": [],
     "views": {
       "explorer": [
         {
           "id": "novelExplorer",
-          "name": "小说",
+          "name": "NOVEL",
           "when": "workbenchState != empty"
         }
       ]
     },
-    "menus": {
-      "view/title": [
-        {
-          "command": "novel-reader.refresh",
-          "when": "view == novelExplorer",
-          "group": "navigation"
-        }
-      ],
-      "view/item/context": [
-        {
-          "command": "novel-reader.openFile",
-          "when": "view == novelExplorer",
-          "group": "inline"
-        }
-      ],
-      "editor/title": [
-        {
-          "command": "novel-reader.openReader",
-          "when": "resourceExtname =~ /\\.txt$|\\.md$/",
-          "group": "navigation"
-        }
-      ]
-    },
+    "menus": {},
     "configuration": {
-      "title": "小说阅读器",
+      "title": "Novel Reader",
       "properties": {
         "novelReader.fontSize": {
           "type": "number",

@@ -24,7 +24,7 @@ export class NovelReaderPanel {
         // 否则，创建一个新面板
         const panel = vscode.window.createWebviewPanel(
             'novelReader',
-            '小说阅读器',
+            'Novel Reader',
             column,
             {
                 enableScripts: true,
@@ -150,7 +150,7 @@ export class NovelReaderPanel {
                 <meta charset="UTF-8">
                 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>小说阅读器</title>
+                <title>Novel Reader</title>
                 <link rel="stylesheet" href="${styleUri}">
             </head>
             <body>
