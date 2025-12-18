@@ -11,9 +11,8 @@ export class NovelReaderPanel {
     private _currentFileUri: vscode.Uri | undefined;
 
     public static createOrShow(extensionUri: vscode.Uri, fileUri: vscode.Uri) {
-        const column = vscode.window.activeTextEditor
-            ? vscode.window.activeTextEditor.viewColumn
-            : undefined;
+        // 始终在最右侧列打开
+        const column = vscode.ViewColumn.Two;
 
         // 如果我们已经有了一个面板，就显示它
         if (NovelReaderPanel.currentPanel) {
@@ -26,12 +25,25 @@ export class NovelReaderPanel {
         const panel = vscode.window.createWebviewPanel(
             'novelReader',
             '小说阅读器',
-            column || vscode.ViewColumn.One,
+            column,
             {
                 enableScripts: true,
-                localResourceRoots: [extensionUri]
+                localResourceRoots: [extensionUri],
+                retainContextWhenHidden: true
             }
         );
+
+        // 设置面板宽度
+        panel.webview.options = panel.webview.options;
+
+        // 通过设置视图列的宽度来控制面板大小
+        void vscode.commands.executeCommand('vscode.setEditorLayout', {
+            orientation: 0,
+            groups: [
+                { size: 0.82 }, // 左侧编辑器占75%
+                { size: 0.18 }  // 右侧小说阅读器占25%
+            ]
+        });
 
         NovelReaderPanel.currentPanel = new NovelReaderPanel(panel, extensionUri, fileUri);
     }
