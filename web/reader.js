@@ -6,6 +6,7 @@
     let fontSize = 16;
     let theme = 'dark';
     let currentFilePath = '';
+    let isDropdownOpen = false;
 
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
@@ -20,6 +21,16 @@
             if (currentFilePath) {
                 const scrollPosition = document.getElementById('content')?.scrollTop || 0;
                 saveProgressToStorage(currentFilePath, currentChapter, scrollPosition);
+            }
+        });
+
+        // 点击页面其他地方关闭下拉菜单
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('chapterDropdown');
+            const button = document.getElementById('chapterDropdownButton');
+
+            if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+                closeDropdown();
             }
         });
     });
@@ -62,44 +73,16 @@
     });
 
     function setupEventListeners() {
-        // 侧边栏切换
-        document.getElementById('toggleSidebar').addEventListener('click', () => {
-            const sidebar = document.getElementById('sidebar');
-            const wasCollapsed = sidebar.classList.contains('collapsed');
-            sidebar.classList.toggle('collapsed');
-
-            // 如果是展开目录，滚动到当前章节
-            if (wasCollapsed && chapters.length > 0) {
-                setTimeout(() => {
-                    const currentChapterItem = document.querySelectorAll('#chapterList li')[currentChapter];
-                    if (currentChapterItem) {
-                        // 计算目标滚动位置，让当前章节显示在目录中间
-                        const sidebarHeight = sidebar.clientHeight;
-                        const itemTop = currentChapterItem.offsetTop;
-                        const itemHeight = currentChapterItem.offsetHeight;
-                        const targetScroll = itemTop - (sidebarHeight / 2) + (itemHeight / 2);
-
-                        sidebar.scrollTop = Math.max(0, targetScroll);
-                    }
-                }, 100); // 等待目录展开动画完成
-            }
+        // 下拉菜单按钮
+        document.getElementById('chapterDropdownButton').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown();
         });
 
-        // 主题切换
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            theme = theme === 'light' ? 'dark' : theme === 'dark' ? 'sepia' : 'light';
-            applyTheme();
-        });
-
-        // 字体大小调整
-        document.getElementById('fontSizeIncrease').addEventListener('click', () => {
-            fontSize = Math.min(fontSize + 2, 32);
-            applyFontSize();
-        });
-
-        document.getElementById('fontSizeDecrease').addEventListener('click', () => {
-            fontSize = Math.max(fontSize - 2, 12);
-            applyFontSize();
+        // 搜索框
+        document.getElementById('chapterSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filterChapters(searchTerm);
         });
 
         // 章节导航
@@ -146,26 +129,66 @@
         }, { passive: false }); // 使用 passive: false 以便能够 preventDefault
     }
 
+    function toggleDropdown() {
+        const dropdown = document.getElementById('chapterDropdown');
+        isDropdownOpen = !isDropdownOpen;
+
+        if (isDropdownOpen) {
+            dropdown.classList.add('show');
+            // 滚动到当前章节
+            setTimeout(() => {
+                const currentItem = document.querySelector(`#chapterListDropdown li[data-index="${currentChapter}"]`);
+                if (currentItem) {
+                    const container = document.querySelector('.chapter-list-container');
+                    const containerHeight = container.clientHeight;
+                    const itemTop = currentItem.offsetTop;
+                    const itemHeight = currentItem.offsetHeight;
+                    const targetScroll = itemTop - (containerHeight / 2) + (itemHeight / 2);
+
+                    container.scrollTop = Math.max(0, targetScroll);
+                }
+            }, 100);
+        } else {
+            dropdown.classList.remove('show');
+        }
+    }
+
+    function closeDropdown() {
+        const dropdown = document.getElementById('chapterDropdown');
+        dropdown.classList.remove('show');
+        isDropdownOpen = false;
+    }
+
+    function filterChapters(searchTerm) {
+        const items = document.querySelectorAll('#chapterListDropdown li');
+
+        items.forEach(item => {
+            const title = item.textContent.toLowerCase();
+            if (title.includes(searchTerm)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
     function loadContent(content, chapterList, title) {
         chapters = chapterList;
-        document.getElementById('bookTitle').textContent = title;
-
-        // 默认隐藏侧边栏
-        const sidebar = document.getElementById('sidebar');
-        sidebar.classList.add('collapsed');
 
         // 生成章节列表
-        const chapterListEl = document.getElementById('chapterList');
+        const chapterListEl = document.getElementById('chapterListDropdown');
         chapterListEl.innerHTML = '';
 
         chapters.forEach((chapter, index) => {
             const li = document.createElement('li');
             li.textContent = chapter.title;
+            li.setAttribute('data-index', index);
             li.addEventListener('click', () => {
                 // 保存当前进度
                 saveProgressToStorage(currentFilePath, currentChapter, document.getElementById('content').scrollTop);
                 currentChapter = index;
                 loadChapter(index);
+                closeDropdown();
             });
             chapterListEl.appendChild(li);
         });
@@ -180,23 +203,36 @@
         currentChapter = index;
         const chapter = chapters[index];
 
+        // 更新顶部下拉菜单显示的章节标题
+        document.getElementById('currentChapterTitle').textContent = chapter.title;
+
         // 更新内容
         const contentEl = document.getElementById('content');
         contentEl.innerHTML = `
-            <h2 class="chapter-title">${chapter.title}</h2>
             <div class="chapter-content">${formatChapterContent(chapter.content)}</div>
         `;
 
         // 更新章节信息
         updateChapterInfo();
 
-        // 高亮当前章节
-        document.querySelectorAll('#chapterList li').forEach((li, i) => {
-            li.classList.toggle('active', i === index);
-        });
+        // 更新章节列表中的高亮状态
+        updateChapterHighlight();
 
         // 滚动到顶部
         contentEl.scrollTop = 0;
+    }
+
+    function updateChapterHighlight() {
+        // 移除所有高亮
+        document.querySelectorAll('#chapterListDropdown li').forEach(li => {
+            li.classList.remove('current-chapter');
+        });
+
+        // 为当前章节添加高亮
+        const currentChapterItem = document.querySelector(`#chapterListDropdown li[data-index="${currentChapter}"]`);
+        if (currentChapterItem) {
+            currentChapterItem.classList.add('current-chapter');
+        }
     }
 
     function formatChapterContent(content) {
@@ -210,7 +246,7 @@
 
     function updateChapterInfo() {
         const infoEl = document.getElementById('chapterInfo');
-        infoEl.textContent = `${currentChapter + 1} / ${chapters.length} - ${chapters[currentChapter].title}`;
+        infoEl.textContent = `${currentChapter + 1} / ${chapters.length}`;
 
         // 更新按钮状态
         document.getElementById('prevChapter').disabled = currentChapter === 0;
@@ -219,7 +255,6 @@
 
     function applyTheme() {
         document.body.className = `theme-${theme}`;
-        document.getElementById('themeToggle').textContent = theme === 'light' ? '🌙' : theme === 'dark' ? '☀️' : '📖';
     }
 
     function applyFontSize() {

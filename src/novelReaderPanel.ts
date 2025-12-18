@@ -122,7 +122,7 @@ export class NovelReaderPanel {
         return chapters;
     }
 
-    
+
     private _getHtmlForWebview(webview: vscode.Webview, extensionUri: vscode.Uri) {
         const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'out', 'reader.js'));
         const styleUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'out', 'reader.css'));
@@ -139,35 +139,34 @@ export class NovelReaderPanel {
                 <link rel="stylesheet" href="${styleUri}">
             </head>
             <body>
-                <div class="container">
-                    <header>
-                        <div class="header-left">
-                            <button id="toggleSidebar" class="icon-button">☰</button>
-                            <h1 id="bookTitle">小说阅读器</h1>
+                <!-- 顶部下拉菜单 -->
+                <div class="top-dropdown">
+                    <button class="dropdown-button" id="chapterDropdownButton">
+                        <span id="currentChapterTitle">选择章节</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="dropdown-content" id="chapterDropdown">
+                        <!-- 搜索框 -->
+                        <div class="search-container">
+                            <input type="text" class="search-input" id="chapterSearch" placeholder="搜索章节...">
                         </div>
-                        <div class="header-right">
-                            <button id="themeToggle" class="icon-button">🌙</button>
-                            <button id="fontSizeDecrease" class="icon-button">A-</button>
-                            <button id="fontSizeIncrease" class="icon-button">A+</button>
+                        <!-- 章节列表 -->
+                        <div class="chapter-list-container">
+                            <ul id="chapterListDropdown"></ul>
                         </div>
-                    </header>
-
-                    <div class="main-content">
-                        <aside id="sidebar">
-                            <h3>章节目录</h3>
-                            <ul id="chapterList"></ul>
-                        </aside>
-
-                        <main id="content">
-                            <div class="loading">加载中...</div>
-                        </main>
                     </div>
+                </div>
 
-                    <div class="footer">
-                        <button id="prevChapter">⬅ 上一章</button>
-                        <span id="chapterInfo"></span>
-                        <button id="nextChapter">下一章 ➡</button>
-                    </div>
+                <!-- 主内容区域 -->
+                <main id="content">
+                    <div class="loading">加载中...</div>
+                </main>
+
+                <!-- 底部导航 -->
+                <div class="bottom-nav">
+                    <button id="prevChapter">⬅ 上一章</button>
+                    <span id="chapterInfo"></span>
+                    <button id="nextChapter">下一章 ➡</button>
                 </div>
 
                 <script nonce="${nonce}" src="${scriptUri}"></script>

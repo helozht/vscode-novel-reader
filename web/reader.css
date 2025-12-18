@@ -9,138 +9,179 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     height: 100vh;
     overflow: hidden;
-}
-
-.container {
     display: flex;
     flex-direction: column;
-    height: 100vh;
 }
 
-/* 头部样式 */
-header {
+/* 顶部下拉菜单样式 */
+.top-dropdown {
+    position: relative;
+    background: #2d2d30;
+    border-bottom: 1px solid #3e3e42;
+    z-index: 1000;
+}
+
+.dropdown-button {
+    width: 100%;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: #cccccc;
+    font-size: 13px;
+    cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
-    background: #f5f5f5;
-    border-bottom: 1px solid #ddd;
-    height: 60px;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.header-left h1 {
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.header-right {
-    display: flex;
-    gap: 10px;
-}
-
-.icon-button {
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 4px;
     transition: background-color 0.2s;
 }
 
-.icon-button:hover {
-    background-color: rgba(0, 0, 0, 0.1);
+.dropdown-button:hover {
+    background: #38383d;
 }
 
-/* 主要内容区域 */
-.main-content {
-    display: flex;
-    flex: 1;
+.dropdown-button .arrow {
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #252526;
+    border: 1px solid #3e3e42;
+    border-top: none;
+    max-height: 400px;
     overflow: hidden;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* 侧边栏样式 */
-#sidebar {
-    width: 300px;
-    background: #f9f9f9;
-    border-right: 1px solid #ddd;
+.dropdown-content.show {
+    display: block;
+}
+
+/* 搜索框样式 */
+.search-container {
+    padding: 8px 12px;
+    border-bottom: 1px solid #3e3e42;
+}
+
+.search-input {
+    width: 100%;
+    padding: 6px 10px;
+    background: #2d2d30;
+    border: 1px solid #3e3e42;
+    border-radius: 4px;
+    color: #cccccc;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #007acc;
+}
+
+.search-input::placeholder {
+    color: #8c8c8c;
+}
+
+/* 章节列表容器 */
+.chapter-list-container {
+    max-height: 300px;
     overflow-y: auto;
-    transition: margin-left 0.3s ease;
-    flex-shrink: 0;
 }
 
-#sidebar.collapsed {
-    margin-left: -300px;
+.chapter-list-container::-webkit-scrollbar {
+    width: 8px;
 }
 
-#sidebar h3 {
-    padding: 15px 20px;
-    font-size: 16px;
-    border-bottom: 1px solid #ddd;
+.chapter-list-container::-webkit-scrollbar-track {
+    background: #1e1e1e;
 }
 
-#chapterList {
+.chapter-list-container::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 4px;
+}
+
+.chapter-list-container::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+}
+
+/* 章节列表样式 */
+#chapterListDropdown {
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-#chapterList li {
-    padding: 12px 20px;
+#chapterListDropdown li {
+    padding: 8px 20px;
+    color: #cccccc;
     cursor: pointer;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid transparent;
     transition: background-color 0.2s;
+    font-size: 13px;
 }
 
-#chapterList li:hover {
-    background-color: #f0f0f0;
+#chapterListDropdown li:hover {
+    background: #38383d;
 }
 
-#chapterList li.active {
-    background-color: #e3f2fd;
-    color: #1976d2;
+/* 当前章节高亮 */
+#chapterListDropdown li.current-chapter {
+    background: #3e3e42;
+    color: #007acc;
     font-weight: 500;
+    position: relative;
+    padding-left: 30px;
 }
 
-/* 内容区域样式 */
+#chapterListDropdown li.current-chapter::before {
+    content: '▶';
+    position: absolute;
+    left: 8px;
+    color: #007acc;
+    font-size: 12px;
+}
+
+/* 主内容区域 */
 #content {
     flex: 1;
-    padding: 40px;
+    padding: 30px 40px;
     overflow-y: auto;
     font-size: 16px;
     line-height: 1.8;
+    background: #1e1e1e;
 }
 
-.chapter-title {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 30px;
-    text-align: center;
-    color: #333;
+/* 章节内容样式 */
+.chapter-content {
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 .chapter-content p {
     margin-bottom: 1.5em;
     text-indent: 2em;
     text-align: justify;
+    color: #d4d4d4;
 }
 
-/* 底部样式 */
-.footer {
+/* 底部导航 */
+.bottom-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background: #f5f5f5;
-    border-top: 1px solid #ddd;
+    background: #2d2d30;
+    border-top: 1px solid #3e3e42;
     height: 60px;
 }
 
-.footer button {
+.bottom-nav button {
     padding: 8px 20px;
     background: #007acc;
     color: white;
@@ -149,20 +190,21 @@ header {
     cursor: pointer;
     font-size: 14px;
     transition: background-color 0.2s;
+    min-width: 100px;
 }
 
-.footer button:hover:not(:disabled) {
+.bottom-nav button:hover:not(:disabled) {
     background: #005a9e;
 }
 
-.footer button:disabled {
-    background: #ccc;
+.bottom-nav button:disabled {
+    background: #666;
     cursor: not-allowed;
 }
 
 #chapterInfo {
     font-size: 14px;
-    color: #666;
+    color: #cccccc;
 }
 
 /* 加载动画 */
@@ -170,111 +212,138 @@ header {
     text-align: center;
     padding: 50px;
     font-size: 18px;
-    color: #666;
+    color: #cccccc;
 }
 
 /* 主题样式 */
-.theme-light {
-    --bg-color: #fff;
-    --text-color: #333;
-    --sidebar-bg: #f9f9f9;
-    --header-bg: #f5f5f5;
-    --border-color: #ddd;
+.theme-light .top-dropdown {
+    background: #f5f5f5;
+    border-color: #ddd;
 }
 
-.theme-dark {
-    --bg-color: #1e1e1e;
-    --text-color: #d4d4d4;
-    --sidebar-bg: #252526;
-    --header-bg: #2d2d30;
-    --border-color: #3e3e42;
+.theme-light .dropdown-button {
+    color: #333;
 }
 
-.theme-dark body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+.theme-light .dropdown-button:hover {
+    background: #e8e8e8;
 }
 
-.theme-dark header,
-.theme-dark .footer {
-    background: var(--header-bg);
-    border-color: var(--border-color);
+.theme-light .dropdown-content {
+    background: white;
+    border-color: #ddd;
 }
 
-.theme-dark #sidebar {
-    background: var(--sidebar-bg);
-    border-color: var(--border-color);
+.theme-light .search-input {
+    background: #f9f9f9;
+    border-color: #ddd;
+    color: #333;
 }
 
-.theme-dark #chapterList li {
-    border-color: var(--border-color);
+.theme-light .search-input:focus {
+    border-color: #007acc;
 }
 
-.theme-dark #chapterList li:hover {
-    background-color: #2a2d2e;
+.theme-light #chapterListDropdown li {
+    color: #333;
 }
 
-.theme-dark #chapterList li.active {
-    background-color: #094771;
-    color: #ffffff;
+.theme-light #chapterListDropdown li:hover {
+    background: #f0f0f0;
 }
 
-.theme-dark .icon-button:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+.theme-light #chapterListDropdown li.current-chapter {
+    background: #e8e8e8;
+    color: #007acc;
 }
 
-.theme-sepia {
-    --bg-color: #f7f4e9;
-    --text-color: #5c4b37;
-    --sidebar-bg: #f0ead6;
-    --header-bg: #e8e0c8;
-    --border-color: #dcd3b8;
+.theme-light #content {
+    background: white;
 }
 
-.theme-sepia body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+.theme-light .chapter-content p {
+    color: #333;
 }
 
-.theme-sepia header,
-.theme-sepia .footer {
-    background: var(--header-bg);
-    border-color: var(--border-color);
+.theme-light .bottom-nav {
+    background: #f5f5f5;
+    border-color: #ddd;
 }
 
-.theme-sepia #sidebar {
-    background: var(--sidebar-bg);
-    border-color: var(--border-color);
+.theme-light #chapterInfo {
+    color: #666;
 }
 
-.theme-sepia #chapterList li {
-    border-color: var(--border-color);
+.theme-sepia .top-dropdown {
+    background: #e8e0c8;
+    border-color: #dcd3b8;
 }
 
-.theme-sepia #chapterList li:hover {
-    background-color: #e6ddb5;
+.theme-sepia .dropdown-button {
+    color: #5c4b37;
 }
 
-.theme-sepia #chapterList li.active {
-    background-color: #d4c39a;
-    color: #3e2723;
+.theme-sepia .dropdown-button:hover {
+    background: #dcd3b8;
+}
+
+.theme-sepia .dropdown-content {
+    background: #f0ead6;
+    border-color: #dcd3b8;
+}
+
+.theme-sepia .search-input {
+    background: #f7f4e9;
+    border-color: #dcd3b8;
+    color: #5c4b37;
+}
+
+.theme-sepia .search-input:focus {
+    border-color: #8b7355;
+}
+
+.theme-sepia #chapterListDropdown li {
+    color: #5c4b37;
+}
+
+.theme-sepia #chapterListDropdown li:hover {
+    background: #e6ddb5;
+}
+
+.theme-sepia #chapterListDropdown li.current-chapter {
+    background: #dcd3b8;
+    color: #8b7355;
+}
+
+.theme-sepia #content {
+    background: #f7f4e9;
+}
+
+.theme-sepia .chapter-content p {
+    color: #5c4b37;
+}
+
+.theme-sepia .bottom-nav {
+    background: #e8e0c8;
+    border-color: #dcd3b8;
+}
+
+.theme-sepia #chapterInfo {
+    color: #8b7355;
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-    #sidebar {
-        position: absolute;
-        z-index: 100;
-        height: 100%;
-        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-    }
-
     #content {
         padding: 20px;
     }
 
-    .footer {
+    .bottom-nav {
         padding: 10px;
+    }
+
+    .dropdown-button {
+        font-size: 13px;
     }
 
     #chapterInfo {
