@@ -164,9 +164,8 @@ export class NovelReaderPanel {
 
                 <!-- 底部导航 -->
                 <div class="bottom-nav">
-                    <button id="prevChapter">⬅ 上一章</button>
-                    <span id="chapterInfo"></span>
-                    <button id="nextChapter">下一章 ➡</button>
+                    <button id="prevChapter" title="上一章">⬅</button>
+                    <button id="nextChapter" title="下一章">➡</button>
                 </div>
 
                 <script nonce="${nonce}" src="${scriptUri}"></script>

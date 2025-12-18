@@ -245,9 +245,6 @@
     }
 
     function updateChapterInfo() {
-        const infoEl = document.getElementById('chapterInfo');
-        infoEl.textContent = `${currentChapter + 1} / ${chapters.length}`;
-
         // 更新按钮状态
         document.getElementById('prevChapter').disabled = currentChapter === 0;
         document.getElementById('nextChapter').disabled = currentChapter === chapters.length - 1;
