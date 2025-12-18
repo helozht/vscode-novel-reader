@@ -65,7 +65,24 @@
         // 侧边栏切换
         document.getElementById('toggleSidebar').addEventListener('click', () => {
             const sidebar = document.getElementById('sidebar');
+            const wasCollapsed = sidebar.classList.contains('collapsed');
             sidebar.classList.toggle('collapsed');
+
+            // 如果是展开目录，滚动到当前章节
+            if (wasCollapsed && chapters.length > 0) {
+                setTimeout(() => {
+                    const currentChapterItem = document.querySelectorAll('#chapterList li')[currentChapter];
+                    if (currentChapterItem) {
+                        // 计算目标滚动位置，让当前章节显示在目录中间
+                        const sidebarHeight = sidebar.clientHeight;
+                        const itemTop = currentChapterItem.offsetTop;
+                        const itemHeight = currentChapterItem.offsetHeight;
+                        const targetScroll = itemTop - (sidebarHeight / 2) + (itemHeight / 2);
+
+                        sidebar.scrollTop = Math.max(0, targetScroll);
+                    }
+                }, 100); // 等待目录展开动画完成
+            }
         });
 
         // 主题切换
@@ -115,6 +132,10 @@
     function loadContent(content, chapterList, title) {
         chapters = chapterList;
         document.getElementById('bookTitle').textContent = title;
+
+        // 默认隐藏侧边栏
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.add('collapsed');
 
         // 生成章节列表
         const chapterListEl = document.getElementById('chapterList');
