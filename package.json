@@ -19,7 +19,7 @@
     "commands": [
       {
         "command": "novel-reader.openFile",
-        "title": "打开小说文件",
+        "title": "Novel Reader: Open Novel File",
         "icon": "$(file-text)"
       },
       {
