@@ -257,6 +257,16 @@
     function applyFontSize() {
         document.getElementById('content').style.fontSize = `${fontSize}px`;
         document.getElementById('content').style.lineHeight = fontSize > 20 ? '1.8' : '1.6';
+        // 保存字体大小设置
+        saveSettings();
+    }
+
+    function saveSettings() {
+        const settings = {
+            fontSize: fontSize,
+            theme: theme
+        };
+        localStorage.setItem('novel_reader_settings', JSON.stringify(settings));
     }
 
     function scrollToPosition(position) {
@@ -265,8 +275,18 @@
     }
 
     function loadSettings() {
-        // 这里可以从 VSCode 配置中读取设置
-        // 为了简化，暂时使用默认值
+        // 从 localStorage 读取保存的设置
+        const savedSettings = localStorage.getItem('novel_reader_settings');
+        if (savedSettings) {
+            try {
+                const settings = JSON.parse(savedSettings);
+                fontSize = settings.fontSize || 16;
+                theme = settings.theme || 'dark';
+            } catch (e) {
+                console.error('解析设置失败:', e);
+            }
+        }
+
         applyTheme();
         applyFontSize();
     }
