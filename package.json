@@ -1,0 +1,112 @@
+{
+  "name": "novel-reader",
+  "displayName": "小说阅读器",
+  "description": "在 VSCode 中舒适地阅读小说文件",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:novel-reader.openReader",
+    "onView:novelExplorer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "novel-reader.openReader",
+        "title": "打开小说阅读器",
+        "icon": "$(book)"
+      },
+      {
+        "command": "novel-reader.refresh",
+        "title": "刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "novel-reader.openFile",
+        "title": "打开小说",
+        "icon": "$(file-text)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "novelExplorer",
+          "name": "小说",
+          "when": "workbenchState != empty"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "novel-reader.refresh",
+          "when": "view == novelExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "novel-reader.openFile",
+          "when": "view == novelExplorer",
+          "group": "inline"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "novel-reader.openReader",
+          "when": "resourceExtname =~ /\\.txt$|\\.md$/",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "小说阅读器",
+      "properties": {
+        "novelReader.fontSize": {
+          "type": "number",
+          "default": 16,
+          "minimum": 12,
+          "maximum": 32,
+          "description": "字体大小"
+        },
+        "novelReader.lineHeight": {
+          "type": "number",
+          "default": 1.8,
+          "minimum": 1.2,
+          "maximum": 3,
+          "description": "行高"
+        },
+        "novelReader.theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "sepia"
+          ],
+          "default": "light",
+          "description": "阅读主题"
+        },
+        "novelReader.autoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动保存阅读进度"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.5"
+  }
+}
