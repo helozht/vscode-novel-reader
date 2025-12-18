@@ -10,22 +10,52 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:novel-reader.openReader",
+    "onCommand:novel-reader.openFile",
     "onView:novelExplorer"
   ],
   "main": "./out/extension.js",
+  "extensionKind": ["ui"],
   "contributes": {
-    "commands": [],
+    "commands": [
+      {
+        "command": "novel-reader.openFile",
+        "title": "打开小说文件",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "novel-reader.clearRecent",
+        "title": "清除历史记录",
+        "icon": "$(clear-all)"
+      }
+    ],
     "views": {
       "explorer": [
         {
           "id": "novelExplorer",
-          "name": "NOVEL",
+          "name": "RECENTNOVELS",
           "when": "workbenchState != empty"
         }
       ]
     },
-    "menus": {},
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "novel-reader.openFile",
+          "when": "true"
+        },
+        {
+          "command": "novel-reader.clearRecent",
+          "when": "true"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "novel-reader.clearRecent",
+          "when": "view == novelExplorer",
+          "group": "navigation"
+        }
+      ]
+    },
     "configuration": {
       "title": "Novel Reader",
       "properties": {
