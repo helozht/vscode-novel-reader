@@ -4,7 +4,7 @@
     let chapters = [];
     let currentChapter = 0;
     let fontSize = 16;
-    let theme = 'light';
+    let theme = 'dark';
     let currentFilePath = '';
 
     // 初始化
