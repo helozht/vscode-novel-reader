@@ -127,6 +127,23 @@
             // 保存到 localStorage
             saveProgressToStorage(currentFilePath, currentChapter, scrollPosition);
         }, 1000));
+
+        // 添加 Ctrl+滚轮调整字体大小
+        document.getElementById('content').addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                e.preventDefault(); // 阻止默认缩放行为
+
+                if (e.deltaY < 0) {
+                    // 向上滚动，增大字体
+                    fontSize = Math.min(fontSize + 1, 32);
+                } else {
+                    // 向下滚动，减小字体
+                    fontSize = Math.max(fontSize - 1, 12);
+                }
+
+                applyFontSize();
+            }
+        }, { passive: false }); // 使用 passive: false 以便能够 preventDefault
     }
 
     function loadContent(content, chapterList, title) {
